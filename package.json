@@ -1,0 +1,23 @@
+{
+  "name": "pebble-clay-color",
+  "version": "1.0.0",
+  "description": "Clay color pickers drawn as the Pebble SDK's color map, in interlocking hexagons",
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "pebble",
+    "clay",
+    "color"
+  ],
+  "author": "Thomas Winkler",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tew42/pebble-clay-color.git"
+  }
+}
