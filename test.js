@@ -66,5 +66,26 @@ if (style.manipulator !== 'html' || typeof style.style !== 'string' || /NaN|unde
     fail('expected one style component with a whole stylesheet, got ' + JSON.stringify(registered));
 }
 
-console.log(failures ? failures + ' FAILURES' : 'the map is the SDK\'s, all 64 colors, set on every color item');
+// a page without Clay gets the same stylesheet, and Clay's markup with each color once
+if (style.style !== hexColors.STYLE) { fail('STYLE is not the stylesheet Clay gets'); }
+var markup = hexColors.html(0x55ffff);
+var values = (markup.match(/data-value="\d+"/g) || []).map(function (attr) {
+    return parseInt(attr.slice(12), 10).toString(16);
+});
+var colors = [];
+LAYOUT.forEach(function (row) {
+    row.forEach(function (value) { if (value) { colors.push(parseInt(value, 16).toString(16)); } });
+});
+if (values.join() !== colors.join()) { fail('html() swatches are not the map in order'); }
+if ((markup.match(/<i /g) || []).length !== LAYOUT.length * 20) { fail('html() has not one cell per map cell'); }
+if ((markup.match(/selected/g) || []).length !== 1 || markup.indexOf('selected" data-value="5636095"') < 0) {
+    fail('html(0x55ffff) does not mark exactly 55ffff');
+}
+if (hexColors.html('#55FFFF') !== markup || hexColors.html('0x55ffff') !== markup) {
+    fail('html() does not take the color as a hex string');
+}
+if (/selected/.test(hexColors.html())) { fail('html() with no value marks a pick'); }
+
+console.log(failures ? failures + ' FAILURES' : 'the map is the SDK\'s, all 64 colors, set on every color item, ' +
+    'and the same picker without Clay');
 process.exit(failures ? 1 : 0);

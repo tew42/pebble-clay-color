@@ -22,4 +22,19 @@ The stylesheet styles Clay's own swatch elements, which are internal to Clay;
 a version of Clay that renames them shows its plain swatches, which still
 work.
 
+## Without Clay
+
+A page of your own gets the same picker from the stylesheet and the markup
+Clay would build:
+
+```js
+var page = '<style>' + hexColors.STYLE + '</style>' + hexColors.html(0x55ffff);
+```
+
+`html(value)` marks `value` (a number, or `'#55ffff'`) as the pick. A swatch's
+`data-value` is its color as a number, `0xRRGGBB`: listen for clicks on
+`.color-box[data-value]`. Taps land only inside a hexagon. The colors show as
+the SDK map does, like `sunlight: false`. The picker fills the width of what
+holds it, so give that a width.
+
 `npm test` checks the map against the SDK's.

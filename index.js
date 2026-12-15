@@ -8,6 +8,8 @@
  * Every color item on the page gets the map as its layout.  The page draws it
  * with a stylesheet alone, so none of this runs in the page.  The stylesheet
  * styles Clay's own swatch elements (.color-box), which are internal to Clay.
+ *
+ * A page without Clay gets the same picker from STYLE and html(value).
  */
 
 /* Each row lists ten hexagon positions ('-' for none); odd rows sit half a
@@ -68,6 +70,10 @@ function stylesheet() {
   var box = scope + '.color-box';
   var swatch = box + '[data-value]';
   return (
+    /* Clay's own rules for the picker, so a page without Clay has them too. */
+    scope + '.color-box-wrap{box-sizing:border-box;position:relative;height:0;width:100%}' +
+    scope + '.color-box-container{position:absolute;height:99.97%;width:100%;left:0;top:0}' +
+    box + '{cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0)}' +
     /* A grid places each swatch by column, so rounding never wraps a row. */
     scope + '.color-box-wrap{padding-bottom:' + height + '% !important}' +
     scope + '.color-box-container{display:grid;' +
@@ -103,5 +109,26 @@ function hexColors(clay) {
   clay.registerComponent({ name: 'hex-colors', template: '', manipulator: 'html', style: STYLE });
 }
 
+/* The picker as Clay builds it, for a page without Clay: each swatch's
+   data-value is its color as a number, 0xRRGGBB, and the one equal to value
+   is marked as the pick. */
+function html(value) {
+  var pick = typeof value === 'number' ? value : parseInt(String(value).replace(/^#|^0x/i, ''), 16);
+  var cells = LAYOUT.map(function (row) {
+    return row.map(function (color) {
+      if (!color) {
+        return '<i class="color-box"></i>';
+      }
+      var number = parseInt(color, 16);
+      return '<i class="color-box selectable' + (number === pick ? ' selected' : '') +
+        '" data-value="' + number + '" style="background:#' + color + '"></i>';
+    }).join('');
+  }).join('');
+  return '<div class="component-color"><div class="color-box-wrap"><div class="color-box-container">' +
+    cells + '</div></div></div>';
+}
+
 module.exports = hexColors;
 module.exports.LAYOUT = LAYOUT;
+module.exports.STYLE = STYLE;
+module.exports.html = html;
