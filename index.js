@@ -5,9 +5,8 @@
  *   var clay = new Clay(config, customFn, options);
  *   hexColors(clay);
  *
- * Every color item on the page gets the map as its layout.  The page draws it
- * with a stylesheet alone, so none of this runs in the page.  The stylesheet
- * styles Clay's own swatch elements (.color-box), which are internal to Clay.
+ * Every color item gets the map as its layout.  A stylesheet alone draws it, styling
+ * Clay's internal swatch elements (.color-box); nothing runs in the page.
  *
  * A page without Clay gets the same picker from STYLE and html(value).
  */
