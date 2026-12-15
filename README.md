@@ -33,8 +33,9 @@ var page = '<style>' + hexColors.STYLE + '</style>' + hexColors.html(0x55ffff);
 
 `html(value)` marks `value` (a number, or `'#55ffff'`) as the pick. A swatch's
 `data-value` is its color as a number, `0xRRGGBB`: listen for clicks on
-`.color-box[data-value]`. Taps land only inside a hexagon. The colors show as
-the SDK map does, like `sunlight: false`. The picker fills the width of what
-holds it, so give that a width.
+`.color-box[data-value]`, and move the `selected` class to the clicked swatch
+yourself. Taps land only inside a hexagon. The colors show as the SDK map
+does, like `sunlight: false`. The picker fills the width of what holds it, so
+give that a width.
 
 `npm test` checks the map against the SDK's.

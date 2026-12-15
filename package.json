@@ -1,6 +1,6 @@
 {
   "name": "pebble-clay-color",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Clay color pickers drawn as the Pebble SDK's color map, in interlocking hexagons",
   "main": "index.js",
   "files": [
